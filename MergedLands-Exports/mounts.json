@@ -1,0 +1,70 @@
+{
+  "Caveman Hunter": {
+    "scale": 1.0,
+    "parts": {
+      "Spiked hair": {
+        "mount": "Head",
+        "triangles": 872
+      },
+      "Tooth necklace": {
+        "mount": "Torso",
+        "triangles": 190
+      },
+      "Flint spear": {
+        "mount": "Right Arm",
+        "triangles": 280
+      }
+    }
+  },
+  "Tribal Shaman": {
+    "scale": 1.0,
+    "parts": {
+      "Horned skull": {
+        "mount": "Head",
+        "triangles": 618
+      },
+      "Crooked staff": {
+        "mount": "Right Arm",
+        "triangles": 746
+      }
+    }
+  },
+  "Bone Warrior": {
+    "scale": 1.0,
+    "parts": {
+      "Bone circlet": {
+        "mount": "Head",
+        "triangles": 660
+      },
+      "Rib cuirass": {
+        "mount": "Torso",
+        "triangles": 886
+      },
+      "Basalt axe": {
+        "mount": "Right Arm",
+        "triangles": 278
+      }
+    }
+  },
+  "Stone Brute": {
+    "scale": 1.2,
+    "parts": {
+      "Rift helm": {
+        "mount": "Head",
+        "triangles": 376
+      },
+      "Right moss pauldron": {
+        "mount": "Right Arm",
+        "triangles": 308
+      },
+      "Left moss pauldron": {
+        "mount": "Left Arm",
+        "triangles": 308
+      },
+      "Thornwood club": {
+        "mount": "Right Arm",
+        "triangles": 438
+      }
+    }
+  }
+}

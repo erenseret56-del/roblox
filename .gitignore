@@ -1,0 +1,4 @@
+.blender-tools/
+.render/
+__pycache__/
+*.blend1
