@@ -15,6 +15,11 @@ Hat_Imp_Wizard Hood_Cultist_Crimson Helmet_RuneSentry_Knight Head_Gargoyle_Horne
 Wings_Imp_Bat Shoulders_RuneSentry Wings_Gargoyle_Stone
 Weapon_Wand_Crystal Weapon_Staff_Arcane Weapon_Axe_Rune Weapon_Hammer_Gargoyle
 """).split()
+void=world=='Void'
+if void:
+    names="""Hood_VoidShade Crown_NullStalker_Halo Mask_RiftCultist_Porcelain Helmet_AbyssalBrute_Horned
+    Spikes_VoidShade_Back Shoulders_AbyssalBrute Weapon_Blade_VoidClaw Weapon_Dagger_Null
+    Weapon_Staff_RiftOrb Weapon_Cleaver_Abyssal""".split()
 def overlaps(tris,center,extent):
     # Separating axis test against a block with small tolerance at surface.
     t=tris-center
@@ -42,11 +47,13 @@ for i,name in enumerate(names):
     assert not any(key in j for key in ('animations','skins','cameras'))
     assert len(j['images'])==1 and 'bufferView' in j['images'][0] and 'uri' not in j['buffers'][0]
     emit=i not in ([6,7] if cyber else [1,4,6])
+    if void:emit=i not in [0,2,4]
     assert len(j['materials'])==1+emit,name
     if emit:
         accent=j['materials'][1]
-        rgb=np.array(accent['pbrMetallicRoughness']['baseColorFactor'][:3])
-        if cyber:
+        rgb=np.array(accent['pbrMetallicRoughness'].get('baseColorFactor',[1,1,1,1])[:3])
+        if void:assert np.allclose(rgb,1) and np.allclose(accent['emissiveFactor'],1)
+        elif cyber:
             assert np.allclose(rgb,[0,((240/255+.055)/1.055)**2.4,1])
             assert np.allclose(accent['emissiveFactor'],rgb*.92)
         else:assert max(accent['emissiveFactor'])>.99
@@ -68,8 +75,9 @@ for i,name in enumerate(names):
     assert len(t)<1500
     assert (np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)>1e-9).all()
     k=1.2 if i in ([3,7,11,12] if cyber else [3,6,10]) else 1
+    if void:k=1.2 if i in (3,5,9) else 1
     if i<4: blocks=[((0,-.5*k,0),(k,.5*k,.5*k))]
-    elif i<(8 if cyber else 7):
+    elif i<(6 if void else 8 if cyber else 7):
         blocks=[((x*k,0,0),(w*k,k,.5*k)) for x,w in [(0,1),(-1.5,.5),(1.5,.5)]]
     elif cyber and i==12:blocks=[((0,0,0),(.6,1.2,.6))]
     else:
